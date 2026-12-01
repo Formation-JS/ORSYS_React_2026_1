@@ -1,13 +1,13 @@
 import type { Task, TaskData } from '../../@types/task';
-import { useState } from 'react';
 import TaskForm from '../../compoments/Task/TaskForm';
 import TaskTable from '../../compoments/Task/TaskTable';
 import { nanoid } from 'nanoid';
+import { useCollection } from '../../hooks/collection.hook';
 
 
 export default function TodoApp() {
 
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, taskAction] = useCollection<Task>();
 
   const handleAddedTask = (data: TaskData) => {
     const task: Task = {
@@ -15,15 +15,15 @@ export default function TodoApp() {
       id: nanoid(),
       isComplete: false
     };
-    setTasks(tasks => [...tasks, task]);
+    taskAction.add(task);
   };
 
   const handleCompletedTask = (id: string) => {
-    setTasks(tasks => tasks.map(task => task.id !== id ? task : { ...task, isComplete: true }));
+    taskAction.update(id, { isComplete: true });
   };
 
   const handleDeletedTask = (id: string) => {
-    setTasks(tasks => tasks.filter(task => task.id !== id));
+    taskAction.remove(id);
   };
 
   return (
