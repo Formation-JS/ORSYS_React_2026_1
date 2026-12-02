@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import accountReducer from './account/account.reducer';
+import ageReducer from './age/age_v2.reducer';
 
 // Configuration du store de Redux avec les différents reducers
 export const store = configureStore({
   reducer: {
-    account: accountReducer
+    account: accountReducer,
+    age: ageReducer
   },
   devTools: import.meta.env.DEV
 })
